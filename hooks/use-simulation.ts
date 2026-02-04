@@ -1,24 +1,82 @@
 'use client'
 
 import { useCallback, useRef } from 'react'
-import type { ChatMessage } from '@/lib/chat-types'
+import type { ChatMessage, ProgressData } from '@/lib/chat-types'
 
-const simulatedResponses = [
-  { type: 'text' as const, content: 'Hey! How are you doing today?' },
-  { type: 'text' as const, content: 'That sounds great! Let me share something with you.' },
-  { type: 'image' as const, content: 'Check out this image!', fileUrl: 'https://store.coinminer.one/start_image.png' },
-  { type: 'text' as const, content: 'Here\'s an interesting video I found:' },
-  { type: 'video' as const, content: 'Product demo video', fileUrl: 'https://store.coinminer.one/1-product.mp4' },
-  { type: 'text' as const, content: 'And listen to this amazing track!' },
-  { type: 'audio' as const, content: 'Cool audio track', fileUrl: 'https://store.coinminer.one/gang.mp3' },
-  { type: 'text' as const, content: 'I also have some documents to share.' },
-  { type: 'file' as const, content: 'Project Report', fileUrl: 'https://example.com/report.pdf', fileName: 'project-report.pdf', fileSize: 2456789 },
-  { type: 'file' as const, content: 'Meeting Notes', fileUrl: 'https://example.com/notes.docx', fileName: 'meeting-notes.docx', fileSize: 156432 },
-  { type: 'text' as const, content: 'What do you think about all this?' },
-  { type: 'text' as const, content: 'Feel free to share your thoughts!' },
-  { type: 'image' as const, content: 'Another cool image', fileUrl: 'https://picsum.photos/800/600' },
-  { type: 'text' as const, content: 'This is really exciting stuff, isn\'t it?' },
-  { type: 'text' as const, content: 'Let me know if you need anything else!' },
+interface SimulatedResponse {
+  type: 'text' | 'image' | 'video' | 'audio' | 'file' | 'progress'
+  content: string
+  fileUrl?: string
+  fileName?: string
+  fileSize?: number
+  step?: string
+  status?: 'processing' | 'success' | 'error'
+  progressData?: ProgressData
+}
+
+const simulatedResponses: SimulatedResponse[] = [
+  { type: 'text', content: 'Hey! Let me process your request...' },
+  { 
+    type: 'progress', 
+    content: 'Analyzing your request and searching for relevant information...', 
+    step: 'research', 
+    status: 'processing' 
+  },
+  { 
+    type: 'progress', 
+    content: 'Found relevant resources. Processing data...', 
+    step: 'research', 
+    status: 'success' 
+  },
+  { 
+    type: 'progress', 
+    content: 'Analyzing content and preparing response...', 
+    step: 'analysis', 
+    status: 'processing' 
+  },
+  { 
+    type: 'progress', 
+    content: 'Analysis complete. Generating output...', 
+    step: 'analysis', 
+    status: 'success' 
+  },
+  { 
+    type: 'progress', 
+    content: 'Generating media content...', 
+    step: 'generation', 
+    status: 'processing',
+    progressData: {
+      urls: [
+        'https://store.coinminer.one/start_image.png',
+        'https://store.coinminer.one/1-product.mp4',
+      ]
+    }
+  },
+  { 
+    type: 'progress', 
+    content: 'Content generated successfully!', 
+    step: 'generation', 
+    status: 'success',
+    progressData: {
+      urls: [
+        'https://store.coinminer.one/start_image.png',
+        'https://store.coinminer.one/1-product.mp4',
+        'https://store.coinminer.one/gang.mp3',
+      ]
+    }
+  },
+  { 
+    type: 'progress', 
+    content: 'Task completed. All resources are ready.', 
+    step: 'complete', 
+    status: 'success' 
+  },
+  { type: 'text', content: 'Here are the results! Check out the media above.' },
+  { type: 'image', content: 'Sample generated image:', fileUrl: 'https://store.coinminer.one/start_image.png' },
+  { type: 'video', content: 'Product demo video:', fileUrl: 'https://store.coinminer.one/1-product.mp4' },
+  { type: 'audio', content: 'Audio track:', fileUrl: 'https://store.coinminer.one/gang.mp3' },
+  { type: 'file', content: 'Documentation:', fileUrl: 'https://example.com/report.pdf', fileName: 'project-report.pdf', fileSize: 2456789 },
+  { type: 'text', content: 'What do you think? Let me know if you need anything else!' },
 ]
 
 const botNames = ['Alex', 'Jordan', 'Sam', 'Taylor', 'Casey', 'Riley']
@@ -38,12 +96,15 @@ export function useSimulation(onMessage: (message: ChatMessage) => void) {
         id: crypto.randomUUID(),
         content: response.content,
         sender: 'other',
-        senderName: botName,
+        senderName: response.type === 'progress' ? 'System' : botName,
         timestamp: new Date(),
         type: response.type,
         fileUrl: response.fileUrl,
         fileName: response.fileName,
         fileSize: response.fileSize,
+        step: response.step,
+        status: response.status,
+        progressData: response.progressData,
       }
       
       onMessage(message)

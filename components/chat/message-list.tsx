@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import type { ChatMessage } from '@/lib/chat-types'
 import { MessageBubble } from './message-bubble'
+import { ProgressBubble } from './progress-bubble'
 import { MessageSquareDashed } from 'lucide-react'
 
 interface MessageListProps {
@@ -62,10 +63,17 @@ export function MessageList({
                 </span>
               </div>
             )}
-            <MessageBubble 
-              message={message} 
-              showTimestamp={showTimestamps}
-            />
+            {message.type === 'progress' ? (
+              <ProgressBubble 
+                message={message} 
+                showTimestamp={showTimestamps}
+              />
+            ) : (
+              <MessageBubble 
+                message={message} 
+                showTimestamp={showTimestamps}
+              />
+            )}
           </div>
         )
       })}

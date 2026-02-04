@@ -75,9 +75,7 @@ export function useWebSocket({ url, enabled, onMessage }: UseWebSocketProps) {
       }
 
       ws.onmessage = (event) => {
-        console.log('[v0] WebSocket raw message received:', event.data)
         if (!enabledRef.current) {
-          console.log('[v0] WebSocket message ignored - not enabled')
           return
         }
         
@@ -85,10 +83,8 @@ export function useWebSocket({ url, enabled, onMessage }: UseWebSocketProps) {
         let data: Record<string, unknown>
         try {
           data = JSON.parse(event.data)
-          console.log('[v0] WebSocket parsed JSON:', data)
         } catch {
           // If not JSON, treat as plain text message
-          console.log('[v0] WebSocket message is plain text, wrapping as message')
           data = {
             content: event.data,
             type: 'text',
@@ -96,25 +92,37 @@ export function useWebSocket({ url, enabled, onMessage }: UseWebSocketProps) {
           }
         }
         
+        // Handle FastAPI progress message format:
+        // { type: "progress", step: "research", status: "processing", message: "...", data: {...} }
+        const isProgressMessage = data.type === 'progress'
+        
+        // Parse progress data which may contain URLs
+        let progressData: Record<string, unknown> | undefined
+        if (isProgressMessage && data.data) {
+          progressData = typeof data.data === 'string' 
+            ? JSON.parse(data.data as string) 
+            : data.data as Record<string, unknown>
+        }
+        
         const message: ChatMessage = {
-          id: data.id as string || crypto.randomUUID(),
-          content: (data.content || data.message || data.text || '') as string,
+          id: (data.id as string) || crypto.randomUUID(),
+          content: (data.message || data.content || data.text || '') as string,
           sender: (data.sender as 'user' | 'other') || 'other',
           senderName: (data.senderName || data.username || data.user || 'Server') as string,
           timestamp: new Date((data.timestamp as string | number) || Date.now()),
-          type: (data.type as ChatMessage['type']) || 'text',
+          type: isProgressMessage ? 'progress' : ((data.type as ChatMessage['type']) || 'text'),
           fileUrl: (data.fileUrl || data.file_url || data.url) as string | undefined,
           fileName: (data.fileName || data.file_name) as string | undefined,
           fileSize: (data.fileSize || data.file_size) as number | undefined,
           mimeType: (data.mimeType || data.mime_type) as string | undefined,
+          // Progress specific fields
+          step: (data.step as string) || undefined,
+          status: (data.status as 'processing' | 'success' | 'error') || undefined,
+          progressData: progressData as ChatMessage['progressData'],
         }
-        
-        console.log('[v0] WebSocket constructed message:', message)
-        console.log('[v0] WebSocket onMessageRef.current exists:', !!onMessageRef.current)
         
         if (onMessageRef.current) {
           onMessageRef.current(message)
-          console.log('[v0] WebSocket message callback invoked')
         }
       }
 
