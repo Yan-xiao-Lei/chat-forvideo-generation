@@ -20,7 +20,9 @@ import {
   FileText,
   ImageIcon,
   Video,
-  Music
+  Music,
+  Table,
+  Film
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -33,6 +35,8 @@ const stepIcons: Record<string, typeof Search> = {
   research: Search,
   analysis: Brain,
   generation: Sparkles,
+  editing: Film,
+  delivery: FileCheck,
   complete: FileCheck,
 }
 
@@ -40,6 +44,8 @@ const stepLabels: Record<string, string> = {
   research: 'Researching',
   analysis: 'Analyzing',
   generation: 'Generating',
+  editing: 'Editing',
+  delivery: 'Delivering',
   complete: 'Complete',
 }
 
@@ -165,7 +171,62 @@ export function ProgressBubble({ message, showTimestamp = true }: ProgressBubble
     })
   }
 
+  // Render table data
+  const renderTable = (columns: string[], rows: (string | number | null)[][]) => {
+    return (
+      <div className="mt-3 overflow-hidden rounded-lg border border-border">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-muted/50">
+                {columns.map((col, idx) => (
+                  <th 
+                    key={idx} 
+                    className="px-3 py-2 text-left font-medium text-foreground whitespace-nowrap border-b border-border"
+                  >
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIdx) => (
+                <tr 
+                  key={rowIdx} 
+                  className={cn(
+                    "transition-colors hover:bg-muted/30",
+                    rowIdx % 2 === 0 ? "bg-card" : "bg-muted/20"
+                  )}
+                >
+                  {row.map((cell, cellIdx) => (
+                    <td 
+                      key={cellIdx} 
+                      className="px-3 py-2 text-muted-foreground border-b border-border/50 max-w-[200px]"
+                    >
+                      <div className="truncate" title={String(cell ?? '-')}>
+                        {cell ?? '-'}
+                      </div>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="px-3 py-2 bg-muted/30 border-t border-border flex items-center gap-2 text-xs text-muted-foreground">
+          <Table className="w-3 h-3" />
+          <span>{rows.length} rows x {columns.length} columns</span>
+        </div>
+      </div>
+    )
+  }
+
   const renderProgressData = (data: ProgressData) => {
+    // Check if data is table format
+    if (data.format === 'table' && data.columns && data.rows) {
+      return renderTable(data.columns, data.rows)
+    }
+
     const allUrls: string[] = [
       ...(data.urls || []),
       ...(data.images || []),

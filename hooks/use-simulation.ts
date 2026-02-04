@@ -15,7 +15,7 @@ interface SimulatedResponse {
 }
 
 const simulatedResponses: SimulatedResponse[] = [
-  { type: 'text', content: 'Hey! Let me process your request...' },
+  { type: 'text', content: 'Hey! Let me process your video generation request...' },
   { 
     type: 'progress', 
     content: 'Analyzing your request and searching for relevant information...', 
@@ -30,20 +30,47 @@ const simulatedResponses: SimulatedResponse[] = [
   },
   { 
     type: 'progress', 
-    content: 'Analyzing content and preparing response...', 
-    step: 'analysis', 
+    content: 'Generating storyboard based on your requirements...', 
+    step: 'generation', 
     status: 'processing' 
   },
   { 
     type: 'progress', 
-    content: 'Analysis complete. Generating output...', 
-    step: 'analysis', 
+    content: 'Storyboard generated successfully! Here is the scene breakdown:', 
+    step: 'generation', 
+    status: 'success',
+    progressData: {
+      format: 'table',
+      columns: [
+        '序号', 'Scene ID', '画面描述', '字幕',
+        '主体', '风格', '背景', '镜头', '姿态',
+        '镜头运动', '动作延续'
+      ],
+      rows: [
+        ['1', 'scene_001', '一位年轻女性站在城市天台上', '清晨的阳光洒在她的脸上', '女性, 25岁', '电影感', '城市天际线', '中景', '站立, 望向远方', '缓慢推进', '是'],
+        ['2', 'scene_002', '她转身面向镜头微笑', '新的一天开始了', '女性, 25岁', '电影感', '城市天际线', '特写', '微笑, 转身', '固定镜头', '是'],
+        ['3', 'scene_003', '俯瞰整个城市的繁华景象', '这座城市从不睡觉', '城市景观', '航拍感', '高楼大厦', '大全景', '无', '向下俯冲', '否'],
+        ['4', 'scene_004', '街道上行人匆匆走过', '每个人都有自己的故事', '行人群体', '纪实风格', '繁忙街道', '全景', '行走', '横向跟随', '是'],
+        ['5', 'scene_005', '咖啡店内温馨的画面', '在忙碌中寻找片刻宁静', '咖啡师', '暖色调', '咖啡店内景', '中景', '制作咖啡', '固定镜头', '否'],
+      ]
+    }
+  },
+  { 
+    type: 'progress', 
+    content: 'Editing video clips based on storyboard...', 
+    step: 'editing', 
+    status: 'processing' 
+  },
+  { 
+    type: 'progress', 
+    content: 'Video editing complete. Generating final output...', 
+    step: 'editing', 
     status: 'success' 
   },
   { 
     type: 'progress', 
-    content: 'Generating media content...', 
-    step: 'generation', 
+    content: 'Preparing delivery with generated media...', 
+    step: 'delivery', 
     status: 'processing',
     progressData: {
       urls: [
@@ -54,8 +81,8 @@ const simulatedResponses: SimulatedResponse[] = [
   },
   { 
     type: 'progress', 
-    content: 'Content generated successfully!', 
-    step: 'generation', 
+    content: 'All content delivered successfully!', 
+    step: 'delivery', 
     status: 'success',
     progressData: {
       urls: [
@@ -67,16 +94,14 @@ const simulatedResponses: SimulatedResponse[] = [
   },
   { 
     type: 'progress', 
-    content: 'Task completed. All resources are ready.', 
+    content: 'Task completed. All resources are ready for download.', 
     step: 'complete', 
     status: 'success' 
   },
-  { type: 'text', content: 'Here are the results! Check out the media above.' },
-  { type: 'image', content: 'Sample generated image:', fileUrl: 'https://store.coinminer.one/start_image.png' },
-  { type: 'video', content: 'Product demo video:', fileUrl: 'https://store.coinminer.one/1-product.mp4' },
-  { type: 'audio', content: 'Audio track:', fileUrl: 'https://store.coinminer.one/gang.mp3' },
-  { type: 'file', content: 'Documentation:', fileUrl: 'https://example.com/report.pdf', fileName: 'project-report.pdf', fileSize: 2456789 },
-  { type: 'text', content: 'What do you think? Let me know if you need anything else!' },
+  { type: 'text', content: 'Here are your generated results! The storyboard and media files are displayed above.' },
+  { type: 'video', content: 'Final video output:', fileUrl: 'https://store.coinminer.one/1-product.mp4' },
+  { type: 'audio', content: 'Background music track:', fileUrl: 'https://store.coinminer.one/gang.mp3' },
+  { type: 'text', content: 'What do you think? Let me know if you need any modifications!' },
 ]
 
 const botNames = ['Alex', 'Jordan', 'Sam', 'Taylor', 'Casey', 'Riley']

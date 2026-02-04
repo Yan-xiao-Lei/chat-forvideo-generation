@@ -3,12 +3,22 @@ export type MessageType = 'text' | 'image' | 'video' | 'audio' | 'file' | 'progr
 export type ProgressStep = 'research' | 'analysis' | 'generation' | 'complete' | string
 export type ProgressStatus = 'processing' | 'success' | 'error'
 
+export interface TableData {
+  format: 'table'
+  columns: string[]
+  rows: (string | number | null)[][]
+}
+
 export interface ProgressData {
   urls?: string[]
   images?: string[]
   videos?: string[]
   audios?: string[]
   files?: string[]
+  // Table format support
+  format?: 'table' | string
+  columns?: string[]
+  rows?: (string | number | null)[][]
   [key: string]: unknown
 }
 
