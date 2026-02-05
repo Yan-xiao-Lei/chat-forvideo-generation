@@ -57,6 +57,7 @@ interface TableModalData {
 
 export function ProgressBubble({ message, showTimestamp = true }: ProgressBubbleProps) {
   const [expandedImage, setExpandedImage] = useState<string | null>(null)
+  const [expandedVideo, setExpandedVideo] = useState<string | null>(null)
   const [playingAudio, setPlayingAudio] = useState<string | null>(null)
   const [tableModal, setTableModal] = useState<TableModalData | null>(null)
 
@@ -107,7 +108,7 @@ export function ProgressBubble({ message, showTimestamp = true }: ProgressBubble
         
         case 'video':
           return (
-            <div key={`${url}-${index}`} className="relative rounded-lg overflow-hidden">
+            <div key={`${url}-${index}`} className="relative rounded-lg overflow-hidden group">
               <video
                 src={url}
                 controls
@@ -117,6 +118,12 @@ export function ProgressBubble({ message, showTimestamp = true }: ProgressBubble
               >
                 <track kind="captions" />
               </video>
+              <button
+                onClick={() => setExpandedVideo(url)}
+                className="absolute top-2 right-2 p-1.5 bg-foreground/70 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <Maximize2 className="w-3 h-3 text-background" />
+              </button>
             </div>
           )
         
