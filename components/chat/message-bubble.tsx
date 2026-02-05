@@ -209,13 +209,13 @@ export function MessageBubble({ message, showTimestamp = true }: MessageBubblePr
   return (
     <div
       className={cn(
-        "flex gap-2 max-w-[85%]",
+        "flex gap-2 sm:gap-3 max-w-[95%] sm:max-w-[85%]",
         isUser ? "ml-auto flex-row-reverse" : "mr-auto"
       )}
     >
-      {/* Avatar */}
+      {/* Avatar - smaller on mobile */}
       <div className={cn(
-        "w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0",
+        "w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-semibold shrink-0",
         isUser 
           ? "bg-primary text-primary-foreground" 
           : "bg-accent text-accent-foreground"
@@ -225,17 +225,17 @@ export function MessageBubble({ message, showTimestamp = true }: MessageBubblePr
 
       {/* Message content */}
       <div className={cn(
-        "flex flex-col gap-1",
+        "flex flex-col gap-1 min-w-0",
         isUser ? "items-end" : "items-start"
       )}>
         {/* Sender name */}
-        <span className="text-xs text-muted-foreground font-medium px-1">
+        <span className="text-[11px] sm:text-xs text-muted-foreground font-medium px-1">
           {message.senderName}
         </span>
         
         {/* Bubble */}
         <div className={cn(
-          "px-4 py-2.5 rounded-2xl",
+          "px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl max-w-full",
           isUser 
             ? "bg-primary text-primary-foreground rounded-br-md" 
             : "bg-card border border-border text-card-foreground rounded-bl-md"

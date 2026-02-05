@@ -80,20 +80,21 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
   }
 
   return (
-    <div className="border-t border-border bg-card p-4">
+    <div className="border-t border-border bg-card p-2.5 sm:p-4">
       {/* Attachment URL input */}
       {showUrlInput && (
-        <div className="flex items-center gap-2 mb-3 p-2 bg-secondary rounded-lg">
+        <div className="flex items-center gap-2 mb-2 sm:mb-3 p-2 bg-secondary rounded-lg">
           {getAttachmentIcon()}
           <Input
             value={attachmentUrl}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setAttachmentUrl(e.target.value)}
             placeholder={getAttachmentPlaceholder()}
-            className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
+            className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 text-sm"
           />
           <Button
             variant="ghost"
             size="icon"
+            className="w-8 h-8"
             onClick={() => {
               setShowUrlInput(false)
               setAttachmentType(null)
@@ -105,12 +106,12 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
         </div>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         {/* Attachment dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" disabled={disabled}>
-              <Paperclip className="w-5 h-5 text-muted-foreground" />
+            <Button variant="ghost" size="icon" disabled={disabled} className="w-9 h-9 sm:w-10 sm:h-10 shrink-0">
+              <Paperclip className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-48">
@@ -134,7 +135,7 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
         </DropdownMenu>
 
         {/* Message input */}
-        <div className="flex-1 relative">
+        <div className="flex-1 relative min-w-0">
           <Input
             ref={inputRef}
             value={message}
@@ -143,7 +144,7 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
             placeholder="Type a message..."
             disabled={disabled}
             className={cn(
-              "pr-12 rounded-full bg-secondary border-0",
+              "pr-4 rounded-full bg-secondary border-0 text-sm sm:text-base h-9 sm:h-10",
               "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-0",
               "placeholder:text-muted-foreground"
             )}
@@ -155,9 +156,9 @@ export function ChatInput({ onSendMessage, disabled }: ChatInputProps) {
           onClick={handleSend}
           disabled={disabled || (!message.trim() && !attachmentUrl.trim())}
           size="icon"
-          className="rounded-full w-10 h-10 shrink-0"
+          className="rounded-full w-9 h-9 sm:w-10 sm:h-10 shrink-0"
         >
-          <Send className="w-5 h-5" />
+          <Send className="w-4 h-4 sm:w-5 sm:h-5" />
         </Button>
       </div>
     </div>
