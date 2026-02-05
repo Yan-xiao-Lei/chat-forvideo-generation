@@ -1,7 +1,7 @@
 export type MessageType = 'text' | 'image' | 'video' | 'audio' | 'file' | 'progress'
 
-export type ProgressStep = 'research' | 'analysis' | 'generation' | 'complete' | string
-export type ProgressStatus = 'processing' | 'success' | 'error'
+export type ProgressStep = 'research' | 'analysis' | 'generation' | 'complete' | 'init' | string
+export type ProgressStatus = 'processing' | 'success' | 'error' | 'start'
 
 export interface TableData {
   format: 'table'
