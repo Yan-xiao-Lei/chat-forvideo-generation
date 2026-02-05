@@ -239,19 +239,6 @@ export function ProgressBubble({ message, showTimestamp = true }: ProgressBubble
                     className="px-3 py-2 text-left font-medium text-foreground whitespace-nowrap border-b border-border text-xs"
                   >
                     {col}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-7 text-xs gap-1.5"
-                      onClick={() => setTableModal({ 
-                        columns, 
-                        rows: normalizedRows,
-                        title: message.step ? `${stepLabels[message.step] || message.step} - Data Preview` : 'Data Preview'
-                      })}
-                    >
-            <Maximize2 className="w-3 h-3" />
-            {hasMore ? `View all ${normalizedRows.length} rows` : 'Full screen'}
-          </Button>
                   </th>
                 ))}
               </tr>
