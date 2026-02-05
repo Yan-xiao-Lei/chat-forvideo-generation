@@ -93,10 +93,12 @@ export function useWebSocket({ url, enabled, onMessage }: UseWebSocketProps) {
         }
         
         // Handle FastAPI progress message format:
-        // { type: "progress", step: "research", status: "processing", message: "...", data: {...} }
-        const isProgressMessage = data.type === 'progress'
+        // { task_id, step: "research", status: "processing", message: "...", data: {...} }
+        // Detect progress by presence of step and status fields (type field is optional)
+        const isProgressMessage = data.type === 'progress' || 
+          (data.step && data.status && ['research', 'generation', 'editing', 'delivery', 'complete'].includes(data.step as string))
         
-        // Parse progress data which may contain URLs
+        // Parse progress data which may contain URLs or table data
         let progressData: Record<string, unknown> | undefined
         if (isProgressMessage && data.data) {
           progressData = typeof data.data === 'string' 
