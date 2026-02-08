@@ -44,7 +44,7 @@ export function ChatHeader({
           <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
         </div>
         <div>
-          <h1 className="font-semibold text-foreground text-sm sm:text-base">LiveChat</h1>
+          <h1 className="font-semibold text-foreground text-sm sm:text-base">SparkShort</h1>
           <div className="flex items-center gap-1.5 sm:gap-2">
             <span className={cn("w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full", getStatusColor())} />
             <span className="text-[10px] sm:text-xs text-muted-foreground">
