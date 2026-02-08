@@ -1,4 +1,26 @@
-export type MessageType = 'text' | 'image' | 'video' | 'audio' | 'file'
+export type MessageType = 'text' | 'image' | 'video' | 'audio' | 'file' | 'progress'
+
+export type ProgressStep = 'research' | 'analysis' | 'generation' | 'complete' | 'init' | string
+export type ProgressStatus = 'processing' | 'success' | 'error' | 'start'
+
+export interface TableData {
+  format: 'table'
+  columns: string[]
+  rows: (string | number | null)[][]
+}
+
+export interface ProgressData {
+  urls?: string[]
+  images?: string[]
+  videos?: string[]
+  audios?: string[]
+  files?: string[]
+  // Table format support
+  format?: 'table' | string
+  columns?: string[]
+  rows?: (string | number | null)[][]
+  [key: string]: unknown
+}
 
 export interface ChatMessage {
   id: string
@@ -11,6 +33,10 @@ export interface ChatMessage {
   fileName?: string
   fileSize?: number
   mimeType?: string
+  // Progress message fields
+  step?: ProgressStep
+  status?: ProgressStatus
+  progressData?: ProgressData
 }
 
 export interface ChatSettings {

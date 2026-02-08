@@ -16,11 +16,7 @@ export function ChatContainer() {
 
   // Handle incoming messages
   const handleIncomingMessage = useCallback((message: ChatMessage) => {
-    console.log('[v0] ChatContainer received message:', message)
-    setMessages((prev) => {
-      console.log('[v0] ChatContainer updating messages, prev count:', prev.length)
-      return [...prev, message]
-    })
+    setMessages((prev) => [...prev, message])
   }, [])
 
   // Memoize WebSocket config to prevent unnecessary reconnections
